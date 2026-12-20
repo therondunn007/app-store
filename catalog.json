@@ -1,12 +1,12 @@
 {
- "version": 23,
+ "version": 24,
  "updated": "2026-12-20",
- "notes": "Remote catalog for Shiloh Valley Farm's App Store. Fetched on open and every periodic check, merged over the built-in list: same name replaces, new name appears with no store update, \"hidden\":true removes. Web apps always open the live link (most current). APK apps always download releases/latest. versionCode/versionName = latest known; each app's update.json overrides when newer. iconUrl = the app's real icon (https); built-in apps also carry an embedded icon so they show offline. New catalog apps should include iconUrl. Buy flow: set \"priceUsd\": 4.99 on an app to charge for it (absent/0 = free; Horserace's Boards is free, card games/Battleship/Drone 4.99, tools 2.99). Locked apps show Buy $X: pay cash.app/$ShilohValleyFarm/X.XX on Cash App, tap Message Shiloh Valley Farm in the store (built-in form: Cash App name + how to reach buyer, stored in Firebase appStoreMessages, buyers create-only), The claimed admin phone gets a buyer-message notification and reads the inbox in the store, he confirms manually and sends a promo code to enter in the store to unlock. No self-unlock. promoCodeHashes = SHA-256 hashes of valid promo codes (plaintext never in catalog). Admin inbox button shows only on the claimed admin phone; non-admins see no Admin/Buyer inbox button (secret long-press on store header opens admin gate). Instant alerts pairing is one-time: store checks notifyUid, shows \u2705 ON when paired, new code only on explicit re-pair (v2.7). Message form labels wrap above short hints so no words are cut off folded (v2.8). Buyer message send fixed (v2.9): Firebase rules named-child validates (the $other:false wildcard was denying every field, 401 on send); app retries once with fresh anonymous sign-in and shows the error code. Turn off admin asks 'Are you sure?' Yes/No first (v3.0). One-time buyer codes (v3.1): admin taps Confirm payment in the Buyer inbox; a random code is generated per purchase, stored in Firebase only as a SHA-256 hash (appStoreCodes), bound to that one app and the buyer phone that sent the message, and burned on first use. It is delivered encrypted to that phone and appears in their store automatically; admin also sees it once with copy buttons as a contact fallback. Sending a new code kills the old unused one. Master promo codes (promoCodeHashes) remain reusable on every app - Shiloh Valley Farm only, never hand to buyers. Publish v3.1 rules nodes (appStoreCodes, appStoreDeliveries, appStoreMessages buyerPubKey/status confirmed) FIRST. Mark read fixed (v3.3): PATCH via X-HTTP-Method-Override (HttpURLConnection rejects PATCH, so status never persisted and messages reappeared new); mark-read verifies status stuck and toasts on failure. No rules change needed (notifiedAt named child already allowed).",
+ "notes": "Remote catalog for Shiloh Valley Farm's App Store. Fetched on open and every periodic check, merged over the built-in list: same name replaces, new name appears with no store update, \"hidden\":true removes. Web apps always open the live link (most current). APK apps always download releases/latest. versionCode/versionName = latest known; each app's update.json overrides when newer. iconUrl = the app's real icon (https); built-in apps also carry an embedded icon so they show offline. New catalog apps should include iconUrl. Buy flow: set \"priceUsd\": 4.99 on an app to charge for it (absent/0 = free; Horserace's Boards is free, card games/Battleship/Drone 4.99, tools 2.99). Locked apps show Buy $X: pay cash.app/$ShilohValleyFarm/X.XX on Cash App, tap Message Shiloh Valley Farm in the store (built-in form: Cash App name + how to reach buyer, stored in Firebase appStoreMessages, buyers create-only), The claimed admin phone gets a buyer-message notification and reads the inbox in the store, he confirms manually and sends a promo code to enter in the store to unlock. No self-unlock. promoCodeHashes = SHA-256 hashes of valid promo codes (plaintext never in catalog). Admin inbox button shows only on the claimed admin phone; non-admins see no Admin/Buyer inbox button (secret long-press on store header opens admin gate). Instant alerts pairing is one-time: store checks notifyUid, shows ✅ ON when paired, new code only on explicit re-pair (v2.7). Message form labels wrap above short hints so no words are cut off folded (v2.8). Buyer message send fixed (v2.9): Firebase rules named-child validates (the $other:false wildcard was denying every field, 401 on send); app retries once with fresh anonymous sign-in and shows the error code. Turn off admin asks 'Are you sure?' Yes/No first (v3.0). One-time buyer codes (v3.1): admin taps Confirm payment in the Buyer inbox; a random code is generated per purchase, stored in Firebase only as a SHA-256 hash (appStoreCodes), bound to that one app and the buyer phone that sent the message, and burned on first use. It is delivered encrypted to that phone and appears in their store automatically; admin also sees it once with copy buttons as a contact fallback. Sending a new code kills the old unused one. Master promo codes (promoCodeHashes) remain reusable on every app - Shiloh Valley Farm only, never hand to buyers. Publish v3.1 rules nodes (appStoreCodes, appStoreDeliveries, appStoreMessages buyerPubKey/status confirmed) FIRST. Mark read fixed (v3.3): PATCH via X-HTTP-Method-Override (HttpURLConnection rejects PATCH, so status never persisted and messages reappeared new); mark-read verifies status stuck and toasts on failure. No rules change needed (notifiedAt named child already allowed). One buyer buzz only (v3.4): instant endpoint push disabled (it duplicated the store poll notification; pairing kept), admin poll is the sole buzz and opens the inbox directly. Inbox title/badge count unread only, not total messages.",
  "apps": [
   {
    "id": "spades",
    "name": "Spades",
-   "emoji": "\u2660",
+   "emoji": "♠",
    "color": "#1B5E20",
    "category": "Card games",
    "blurb": "Partnership spades with friends or bots",
@@ -19,7 +19,7 @@
   {
    "id": "hearts",
    "name": "Hearts",
-   "emoji": "\u2665",
+   "emoji": "♥",
    "color": "#880E4F",
    "category": "Card games",
    "blurb": "Shoot the moon, dodge the queen",
@@ -32,7 +32,7 @@
   {
    "id": "euchre",
    "name": "Euchre",
-   "emoji": "\ud83c\udccf",
+   "emoji": "🃏",
    "color": "#4A148C",
    "category": "Card games",
    "blurb": "Trump, bowers, and going alone",
@@ -58,7 +58,7 @@
   {
    "id": "rummy",
    "name": "Rummy",
-   "emoji": "\ud83c\udca1",
+   "emoji": "🂡",
    "color": "#283593",
    "category": "Card games",
    "blurb": "Melds, runs, and going out",
@@ -71,7 +71,7 @@
   {
    "id": "gin-rummy",
    "name": "Gin Rummy",
-   "emoji": "\ud83c\udf78",
+   "emoji": "🍸",
    "color": "#6A1B9A",
    "category": "Card games",
    "blurb": "Knock, gin, and undercut",
@@ -84,11 +84,11 @@
   {
    "id": "poker",
    "name": "Poker",
-   "emoji": "\u2663",
+   "emoji": "♣",
    "color": "#33691E",
    "category": "Card games",
    "blurb": "Texas Hold'em, tokens only",
-   "detail": "2\u20136 seat Hold'em with friends or learning bots, side pots, raise slider, voice chat. Tokens only \u2014 no real money, ever.",
+   "detail": "2–6 seat Hold'em with friends or learning bots, side pots, raise slider, voice chat. Tokens only — no real money, ever.",
    "webUrl": "https://poker-two-kappa.vercel.app",
    "versionName": "live",
    "iconUrl": "https://poker-two-kappa.vercel.app/icon-192.png",
@@ -110,7 +110,7 @@
   {
    "id": "battleship-3d",
    "name": "Battleship 3D",
-   "emoji": "\ud83d\udea2",
+   "emoji": "🚢",
    "color": "#01579B",
    "category": "Games",
    "blurb": "3D naval battle, smart AI",
@@ -123,7 +123,7 @@
   {
    "id": "horserace-s-boards",
    "name": "Horserace's Boards",
-   "emoji": "\ud83c\udfc7",
+   "emoji": "🏇",
    "color": "#4E342E",
    "category": "Games",
    "blurb": "NFL Pool + the horse race board",
@@ -136,7 +136,7 @@
   {
    "id": "drone-cub-simulator",
    "name": "Drone & Cub Simulator",
-   "emoji": "\u2708",
+   "emoji": "✈",
    "color": "#0277BD",
    "category": "Simulator",
    "blurb": "Fly the drone or the vintage Cub",
@@ -151,7 +151,7 @@
   {
    "id": "motion-watch",
    "name": "Motion Watch",
-   "emoji": "\ud83d\udc41",
+   "emoji": "👁",
    "color": "#37474F",
    "category": "Tools",
    "blurb": "Front-camera motion watch",
@@ -167,11 +167,11 @@
   {
    "id": "sdr-radio",
    "name": "SDR Radio",
-   "emoji": "\ud83d\udcfb",
+   "emoji": "📻",
    "color": "#4527A0",
    "category": "Tools",
    "blurb": "Airband + ADS-B receiver",
-   "detail": "Receive-only RTL-SDR receiver: airband 118\u2013137 MHz waterfall and ADS-B 1090 MHz radar, presets, dual-dongle support. Needs the USB dongle kit for live radio; demo mode works without it.",
+   "detail": "Receive-only RTL-SDR receiver: airband 118–137 MHz waterfall and ADS-B 1090 MHz radar, presets, dual-dongle support. Needs the USB dongle kit for live radio; demo mode works without it.",
    "apkUrl": "https://github.com/therondunn007/sdr-radio/releases/latest/download/sdr-radio.apk",
    "apkFile": "sdr-radio.apk",
    "pkg": "com.therondunn007.sdr",
@@ -183,11 +183,11 @@
   {
    "id": "trip-tracker",
    "name": "Trip Tracker",
-   "emoji": "\ud83d\udeb2",
+   "emoji": "🚲",
    "color": "#2E7D32",
    "category": "Tools",
    "blurb": "Bike trip tracker for the Fold",
-   "detail": "Auto-start at riding speed, auto-stop when you stop, offline map, gradient trail, stop dots, calories in Details, GPX export. Opening alone doesn't arm it \u2014 tap Start watching.",
+   "detail": "Auto-start at riding speed, auto-stop when you stop, offline map, gradient trail, stop dots, calories in Details, GPX export. Opening alone doesn't arm it — tap Start watching.",
    "apkUrl": "https://github.com/therondunn007/trip-tracker/releases/latest/download/trip-tracker.apk",
    "apkFile": "trip-tracker.apk",
    "pkg": "com.therondunn007.triptracker",
