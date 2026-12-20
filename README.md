@@ -1,6 +1,6 @@
 # Shiloh Valley Farm's App Store
 
-Native Kotlin Android app store (`com.therondunn007.appstore`, v4.1 / versionCode 32).
+Native Kotlin Android app store (`com.therondunn007.appstore`, v4.2 / versionCode 33).
 Lists all 14 apps: 10 web games (Install/Open opens the live link, browser offers
 Install/Add to Home screen) and 4 APK apps (Drone & Cub Simulator, Motion Watch,
 SDR Radio, Trip Tracker — download from GitHub latest release, system installer,
@@ -8,6 +8,18 @@ installed/update detection).
 Permissions: INTERNET + REQUEST_INSTALL_PACKAGES, plus POST_NOTIFICATIONS + RECEIVE_BOOT_COMPLETED + ACCESS_NETWORK_STATE + WAKE_LOCK + c2dm RECEIVE for admin buyer-message alerts (native FCM). Android always requires
 the user's Install tap; first APK install asks once to allow installs from this store.
 
+v4.2: promo security rotation (Dec 20). The old plaintext master promo
+was found in this README (which publishes to GitHub), so master + all
+5 spares were rotated to high-entropy codes (SVF-XXXX-XXXX-XXXX-XXXX,
+80-bit). Only SHA-256 hashes ship: catalog promoCodeHashes (catalog
+v34) + built-in list in MainActivity.kt, replaced together. Plaintext
+master is held by Theron/Muse only, never in repo/catalog/APK/README;
+spare plaintext was generated, hashed, and discarded (hashes only
+retained, so spares are unusable until/unless re-issued). Publishing
+catalog v34 kills old codes on every store that fetches it; v4.2 APK
+kills them in the built-in/offline list too. Publish catalog FIRST,
+then v4.2 release asset app-store.apk, update.json last
+(update-v4.2.json), verify raw 33. No rules/endpoint change.
 v4.0: Instant alerts R-class fix (Dec 20).
 Theron's v3.9 diagnostics screenshot named it exactly:
 NoClassDefFoundError com/google/android/gms/common/R$string
@@ -230,7 +242,7 @@ message carries the public key, and the code is delivered encrypted
 up in the buyer's store — tap Unlock. Admin also sees the plaintext once with
 Copy code / Copy message for contact as a fallback (e.g. pre-v3.1 messages with
 no public key). Sending a new code kills the old unused one. Master promo codes
-(SVF2027 + spares, promoCodeHashes) still work on every app, reusable — Shiloh
+(master + spares, promoCodeHashes; plaintext NEVER in this README/repo — rotated v4.2 after a plaintext leak here) still work on every app, reusable — Shiloh
 Valley Farm only, never hand to buyers. RULES FIRST: merge appStoreCodes +
 appStoreDeliveries + appStoreMessages changes (buyerPubKey named child, status
 'confirmed') from database.rules.add.json before/with publishing v3.1, or
