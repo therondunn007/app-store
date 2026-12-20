@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-19",
-  "notes": "Remote catalog for Theron's App Store. Fetched on open and every periodic check, merged over the built-in list: same name replaces, new name appears with no store update, \"hidden\":true removes. Web apps always open the live link (most current). APK apps always download releases/latest. versionCode/versionName = latest known; each app's update.json overrides when newer.",
+  "notes": "Remote catalog for Theron's App Store. Fetched on open and every periodic check, merged over the built-in list: same name replaces, new name appears with no store update, \"hidden\":true removes. Web apps always open the live link (most current). APK apps always download releases/latest. versionCode/versionName = latest known; each app's update.json overrides when newer. iconUrl = the app's real icon (https); built-in apps also carry an embedded icon so they show offline. New catalog apps should include iconUrl.",
   "apps": [
     {
       "id": "spades",
@@ -12,7 +12,8 @@
       "blurb": "Partnership spades with friends or bots",
       "detail": "Full spades: bidding, bags, nils, friends multiplayer with persistent invites, voice chat, and a bot partner that learns your style on your phone.",
       "webUrl": "https://spades-kappa.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://spades-kappa.vercel.app/icon-192.png"
     },
     {
       "id": "hearts",
@@ -23,7 +24,8 @@
       "blurb": "Shoot the moon, dodge the queen",
       "detail": "Classic hearts for four, friends multiplayer, voice chat, table notifications, and smart bots when you play solo.",
       "webUrl": "https://hearts-sandy-ten.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://hearts-sandy-ten.vercel.app/icon-192.png"
     },
     {
       "id": "euchre",
@@ -34,7 +36,8 @@
       "blurb": "Trump, bowers, and going alone",
       "detail": "Fast euchre with friends or bots, voice chat, and persistent friend and table-join pop-ups on any screen.",
       "webUrl": "https://euchre-omega.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://euchre-omega.vercel.app/icon-192.png"
     },
     {
       "id": "crazy-eights",
@@ -45,7 +48,8 @@
       "blurb": "Match suit or rank, eights are wild",
       "detail": "The classic shedding game with friends multiplayer, voice chat, and bots that keep you honest.",
       "webUrl": "https://crazy-eights-five.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://crazy-eights-five.vercel.app/icon-192.png"
     },
     {
       "id": "rummy",
@@ -56,7 +60,8 @@
       "blurb": "Melds, runs, and going out",
       "detail": "Plain rummy with friends or bots, voice chat, and table notifications asked on first open.",
       "webUrl": "https://rummy-xi-five.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://rummy-xi-five.vercel.app/icon-192.png"
     },
     {
       "id": "gin-rummy",
@@ -67,7 +72,8 @@
       "blurb": "Knock, gin, and undercut",
       "detail": "Gin rummy head-to-head with friends or a bot, voice chat, and persistent invites.",
       "webUrl": "https://gin-rummy-nu.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://gin-rummy-nu.vercel.app/icon-192.png"
     },
     {
       "id": "poker",
@@ -78,7 +84,8 @@
       "blurb": "Texas Hold'em, tokens only",
       "detail": "2–6 seat Hold'em with friends or learning bots, side pots, raise slider, voice chat. Tokens only — no real money, ever.",
       "webUrl": "https://poker-two-kappa.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://poker-two-kappa.vercel.app/icon-192.png"
     },
     {
       "id": "blackjack",
@@ -89,7 +96,8 @@
       "blurb": "Beat the dealer, tokens only",
       "detail": "Blackjack with splits, doubles, insurance, smart bots, and an optional coach that explains the right play. Tokens only.",
       "webUrl": "https://blackjack-two-peach.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://blackjack-two-peach.vercel.app/icon-192.png"
     },
     {
       "id": "battleship-3d",
@@ -100,7 +108,8 @@
       "blurb": "3D naval battle, smart AI",
       "detail": "HD 3D battleship with missile arcs, sonar pings, classic 2D pegboard view, friends multiplayer, voice chat, and an AI that learns how you place your fleet.",
       "webUrl": "https://battleship-green.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://battleship-green.vercel.app/icon-192.png"
     },
     {
       "id": "horserace-s-boards",
@@ -111,7 +120,8 @@
       "blurb": "NFL Pool + the horse race board",
       "detail": "Horserace's boards in one app: the NFL Pool card and the 13-horse race board (deuce through ace, winner 9, admin keeps 4). Admin-approved boards, super-obvious alerts, green-check notifications.",
       "webUrl": "https://nfl-pool-wine.vercel.app",
-      "versionName": "live"
+      "versionName": "live",
+      "iconUrl": "https://nfl-pool-wine.vercel.app/icon-192.png"
     },
     {
       "id": "drone-cub-simulator",
