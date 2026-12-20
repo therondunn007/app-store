@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "updated": "2026-12-20",
  "notes": "Remote catalog for Shiloh Valley Farm's App Store. Fetched on open and every periodic check, merged over the built-in list: same name replaces, new name appears with no store update, \"hidden\":true removes. Web apps always open the live link (most current). APK apps always download releases/latest. versionCode/versionName = latest known; each app's update.json overrides when newer. iconUrl = the app's real icon (https); built-in apps also carry an embedded icon so they show offline. New catalog apps should include iconUrl.",
  "apps": [
